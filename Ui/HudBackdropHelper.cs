@@ -81,53 +81,9 @@ namespace MissileCamera
 
         internal static float MeasureTextWidth(Text text)
         {
-            if (text == null)
-                return 0f;
-
-            string value = text.text;
-            if (string.IsNullOrEmpty(value))
-                return 0f;
-
-            int id = text.GetInstanceID();
-            if (TextWidthCache.TryGetValue(id, out TextWidthCacheEntry cached)
-                && cached.Text == value
-                && cached.FontSize == text.fontSize)
-            {
-                return cached.Width;
-            }
-
-            text.horizontalOverflow = HorizontalWrapMode.Overflow;
-
-            RectTransform rt = text.rectTransform;
-            Vector2 anchorMin = rt.anchorMin;
-            Vector2 anchorMax = rt.anchorMax;
-            Vector2 pivot = rt.pivot;
-            Vector2 sizeDelta = rt.sizeDelta;
-            Vector2 offsetMin = rt.offsetMin;
-            Vector2 offsetMax = rt.offsetMax;
-            Vector2 anchoredPosition = rt.anchoredPosition;
-
-            rt.anchorMin = new Vector2(0f, 0.5f);
-            rt.anchorMax = new Vector2(0f, 0.5f);
-            rt.pivot = new Vector2(0f, 0.5f);
-            rt.sizeDelta = Vector2.zero;
-            rt.offsetMin = Vector2.zero;
-            rt.offsetMax = Vector2.zero;
-            rt.anchoredPosition = Vector2.zero;
-
-            Canvas.ForceUpdateCanvases();
-            float width = text.preferredWidth;
-
-            rt.anchorMin = anchorMin;
-            rt.anchorMax = anchorMax;
-            rt.pivot = pivot;
-            rt.sizeDelta = sizeDelta;
-            rt.offsetMin = offsetMin;
-            rt.offsetMax = offsetMax;
-            rt.anchoredPosition = anchoredPosition;
-
-            TextWidthCache[id] = new TextWidthCacheEntry(value, text.fontSize, width);
-            return width;
+            // preferredWidth uses Text's cached generator with unconstrained width.
+            // Measuring one label does not require moving it or flushing every canvas.
+            return text == null || string.IsNullOrEmpty(text.text) ? 0f : text.preferredWidth;
         }
     }
 }
