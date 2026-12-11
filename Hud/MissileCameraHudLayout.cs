@@ -240,8 +240,6 @@ namespace MissileCamera
             rows.Altitude.text = MissileCameraTelemetry.FormatLabeledRow("A", snapshot.AltitudeText);
             rows.Range.text = MissileCameraTelemetry.FormatLabeledRow("R", snapshot.RangeText);
 
-            if (forceCanvasUpdate)
-                Canvas.ForceUpdateCanvases();
 
             TruncateIfNeeded(rows.MissileName, nameTextWidth);
             TruncateIfNeeded(rows.Target, nameTextWidth);
@@ -257,7 +255,6 @@ namespace MissileCamera
             float telemetryRowHeight,
             float maxTelemetryRowHeight)
         {
-            Canvas.ForceUpdateCanvases();
 
             if (MeasureWidth(rows.MissileName) > nameTextWidth + 0.5f)
                 return false;
