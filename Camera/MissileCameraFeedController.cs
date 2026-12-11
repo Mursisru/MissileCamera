@@ -1,3 +1,4 @@
+using System.Linq;
 using System.Collections.Generic;
 using MissileCamera.Bridge;
 using MissileCamera.Config;
@@ -1336,7 +1337,10 @@ namespace MissileCamera
             if (!force && OwnedActive.Count > 0)
                 return;
 
-            Missile[] missiles = Object.FindObjectsOfType<Missile>();
+            Missile[] missiles = (MissionManager.IsRunning
+                ? UnitRegistry.allUnits.OfType<Missile>().Where(u => u != null && u.gameObject.activeInHierarchy &&
+                    (u.hideFlags & HideFlags.DontSave) == 0).OrderBy(u => u.GetInstanceID()).ToArray()
+                : Object.FindObjectsOfType<Missile>());
             for (int i = 0; i < missiles.Length; i++)
             {
                 Missile missile = missiles[i];
